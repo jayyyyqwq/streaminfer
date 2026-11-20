@@ -1,0 +1,56 @@
+{
+  "title": "streaminfer",
+  "uid": "streaminfer",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Throughput (requests/s)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "legendFormat": "predicted", "expr": "rate(streaminfer_predictions_total[30s])" },
+        { "refId": "B", "legendFormat": "rejected ({{kind}})", "expr": "sum by (kind) (rate(streaminfer_rejected_total[30s]))" }
+      ]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "End-to-end latency",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "legendFormat": "p50", "expr": "histogram_quantile(0.50, sum by (le) (rate(streaminfer_latency_seconds_bucket[30s])))" },
+        { "refId": "B", "legendFormat": "p99", "expr": "histogram_quantile(0.99, sum by (le) (rate(streaminfer_latency_seconds_bucket[30s])))" }
+      ]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Mean batch size",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "legendFormat": "requests per model call", "expr": "rate(streaminfer_batch_size_sum[30s]) / rate(streaminfer_batch_size_count[30s])" }
+      ]
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Model time per batch",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "legendFormat": "p99", "expr": "histogram_quantile(0.99, sum by (le) (rate(streaminfer_inference_seconds_bucket[30s])))" },
+        { "refId": "B", "legendFormat": "mean", "expr": "rate(streaminfer_inference_seconds_sum[30s]) / rate(streaminfer_inference_seconds_count[30s])" }
+      ]
+    },
+    {
+      "id": 5, "type": "stat", "title": "Batch fallbacks (a poison input hid in a batch)",
+      "gridPos": { "x": 0, "y": 16, "w": 24, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "increase(streaminfer_batch_fallbacks_total[15m])" }
+      ]
+    }
+  ]
+}

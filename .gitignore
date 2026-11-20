@@ -1,0 +1,8 @@
+.env
+target/
+*.class
+/.classpath
+/.project
+/.settings/
+/linkedin.md
+/github.sh
