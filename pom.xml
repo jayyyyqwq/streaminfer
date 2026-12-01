@@ -15,7 +15,7 @@
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <reactor.version>3.6.10</reactor.version>
-    <reactor-kafka.version>1.3.23</reactor-kafka.version>
+    <reactor-kafka.version>1.3.25</reactor-kafka.version>
     <kafka.version>3.7.1</kafka.version>
     <onnxruntime.version>1.19.2</onnxruntime.version>
     <micrometer.version>1.13.4</micrometer.version>
