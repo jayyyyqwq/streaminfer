@@ -6,7 +6,7 @@ RUN mvn -q -B dependency:go-offline
 COPY src ./src
 RUN mvn -q -B -DskipTests package
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN useradd -u 10001 app
 COPY --from=build /src/target/streaminfer.jar /app/streaminfer.jar
 USER app
